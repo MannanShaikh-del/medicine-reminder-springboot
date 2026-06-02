@@ -1,0 +1,551 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Care Person Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to right, #fceabb, #f8f9fa);
+    padding: 20px;
+}
+
+.container {
+    width: 420px;
+}
+
+.login-card {
+    background: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 8px;
+    color: #2c3e50;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #555;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #f39c12;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.options a {
+    text-decoration: none;
+    color: #f39c12;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background: #f39c12;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #e67e22;
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.register-link a {
+    color: #3498db;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+/* Dashboard Styles */
+.dashboard-container {
+    background: #fff;
+    border-radius: 12px;
+    padding: 40px;
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.dashboard-container h1 {
+    color: #f39c12;
+    margin-bottom: 20px;
+}
+
+.welcome-card {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.welcome-card h2 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.info-box {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+    text-align: left;
+    border: 1px solid #eee;
+}
+
+.info-box p {
+    margin: 8px 0;
+    color: #555;
+}
+
+.info-box strong {
+    color: #2c3e50;
+}
+
+.logout-btn {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 20px;
+    transition: transform 0.2s;
+}
+
+.logout-btn:hover {
+    transform: scale(1.05);
+    background: #c0392b;
+}
+
+/* Registration Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    animation: popup 0.3s ease;
+}
+
+.modal-content h3 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+}
+
+.close-modal:hover {
+    color: #333;
+}
+.dashboard-btn {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background-color: #2ecc71;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+/* Popup Notification */
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1100;
+}
+
+.popup-content {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    animation: popup 0.3s ease;
+    min-width: 300px;
+}
+
+.popup-content h2 {
+    margin-bottom: 10px;
+}
+
+.popup-content p {
+    margin: 10px 0;
+    color: #555;
+}
+
+.popup-content button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.success-popup .popup-content h2 {
+    color: #28a745;
+}
+
+.success-popup .popup-content button {
+    background: #28a745;
+    color: white;
+}
+
+.error-popup .popup-content h2 {
+    color: #dc3545;
+}
+
+.error-popup .popup-content button {
+    background: #dc3545;
+    color: white;
+}
+
+@keyframes popup {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.btn-primary {
+    background: #f39c12;
+}
+
+.btn-primary:hover {
+    background: #e67e22;
+}
+
+.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="login-card">
+        <h2>Care Person Login</h2>
+        <p class="subtitle">Manage patient care & appointments</p>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="loginEmail" placeholder="care@example.com" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="******" required>
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="checkbox" id="rememberMe"> Remember Me
+                </label>
+                <a href="#">Forgot Password?</a>
+            </div>
+
+            <button type="submit">Login</button>
+
+            <p class="register-link">
+                New care person? <a id="openRegisterBtn">Create Account</a>
+            </p>
+        </form>
+    </div>
+</div>
+
+<!-- Registration Modal -->
+<div id="registerModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h3>Create Care Person Account</h3>
+        <form id="registerForm">
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="regName" placeholder="John Doe" required>
+            </div>
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="regEmail" placeholder="care@example.com" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="regPassword" placeholder="minimum 6 characters" required>
+            </div>
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <input type="password" id="regConfirmPassword" required>
+            </div>
+            <button type="submit" style="background:#f39c12;">Register</button>
+        </form>
+    </div>
+</div>
+
+<script>
+function viewDashboard() {
+    window.location.href = "care-person-dash.html"; // your dashboard page
+}
+</script>
+
+
+</div>
+
+<!-- Popup Notification -->
+<div id="popup" class="popup">
+    <div class="popup-content">
+        <h2 id="popupTitle">🎉 Congratulations!</h2>
+        <p id="popupMessage">You are registered successfully</p>
+        <button id="popupButton" onclick="closePopup()">OK</button>
+    </div>
+</div>
+
+
+        <script>
+
+            // OPEN REGISTER MODAL
+            const modal = document.getElementById('registerModal');
+            const openBtn = document.getElementById('openRegisterBtn');
+            const closeBtn = document.querySelector('.close-modal');
+
+            if (openBtn) {
+            openBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                modal.style.display = 'flex';
+            });
+        }
+
+            if (closeBtn) {
+            closeBtn.addEventListener('click', function() {
+                modal.style.display = 'none';
+            });
+        }
+
+            window.addEventListener('click', function(e) {
+            if (e.target === modal) {
+            modal.style.display = 'none';
+        }
+        });
+
+
+            // LOGIN
+            document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+
+            try {
+
+            const response = await fetch(
+            "http://localhost:8080/api/users/login",
+        {
+            method: "POST",
+            headers: {
+            "Content-Type": "application/json"
+        },
+            body: JSON.stringify({
+            email: email,
+            password: password
+        })
+        }
+            );
+
+            if (!response.ok) {
+            throw new Error("Login Failed");
+        }
+
+            const data = await response.json();
+
+            if (rememberMe) {
+            localStorage.setItem(
+            "rememberedCareEmail",
+            email
+            );
+        } else {
+            localStorage.removeItem(
+            "rememberedCareEmail"
+            );
+        }
+
+            localStorage.setItem(
+            "carePersonName",
+            data.name
+            );
+
+            alert("Login Successful");
+
+            window.location.href =
+            "care-person-dashboard.html";
+
+        } catch (error) {
+            alert("Invalid Email or Password");
+            console.error(error);
+        }
+        });
+
+
+            // REGISTER
+            document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+
+            if (password !== confirmPassword) {
+            alert("Passwords do not match");
+            return;
+        }
+
+            if (password.length < 6) {
+            alert("Password must be at least 6 characters");
+            return;
+        }
+
+            try {
+
+            const response = await fetch(
+            "http://localhost:8080/api/users/register",
+        {
+            method: "POST",
+            headers: {
+            "Content-Type": "application/json"
+        },
+            body: JSON.stringify({
+            name: name,
+            email: email,
+            password: password,
+            role: "CARE_PERSON"
+        })
+        }
+            );
+
+            if (!response.ok) {
+            throw new Error("Registration Failed");
+        }
+
+            await response.json();
+
+            alert("Registration Successful");
+
+            document.getElementById('regName').value = "";
+            document.getElementById('regEmail').value = "";
+            document.getElementById('regPassword').value = "";
+            document.getElementById('regConfirmPassword').value = "";
+
+            document.getElementById('registerModal').style.display = 'none';
+
+        } catch (error) {
+            alert("Registration Failed");
+            console.error(error);
+        }
+        });
+
+
+            // REMEMBER EMAIL
+            if (localStorage.getItem("rememberedCareEmail")) {
+            document.getElementById("loginEmail").value =
+                localStorage.getItem("rememberedCareEmail");
+
+            document.getElementById("rememberMe").checked = true;
+        }
+
+
+</script>
+</body>
+</html> 

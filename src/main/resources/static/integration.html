@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Integrations</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#6a11cb,#2575fc);
+    color:white;
+}
+
+/* Container */
+.wrapper{
+    max-width:1100px;
+    margin:auto;
+    padding:60px 20px;
+}
+
+/* Hero */
+.hero{
+    margin-bottom:80px;
+}
+
+.hero h1{
+    font-size:50px;
+}
+
+.hero p{
+    margin-top:10px;
+    max-width:600px;
+    opacity:0.9;
+}
+
+/* Split Section */
+.split{
+    display:flex;
+    gap:40px;
+    margin-bottom:70px;
+    flex-wrap:wrap;
+}
+
+.split div{
+    flex:1;
+}
+
+/* Panel */
+.panel{
+    padding:25px;
+    border-radius:15px;
+    background: rgba(255,255,255,0.08);
+}
+
+/* Timeline */
+.timeline{
+    border-left:none;
+    padding-left:0;
+}
+
+/* NEW STEP DESIGN */
+.step{
+    margin-bottom:25px;
+    padding:18px 22px;
+    border-left:4px solid rgba(255,255,255,0.6);
+    background: rgba(255,255,255,0.08);
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.step:hover{
+    background: rgba(255,255,255,0.15);
+    transform:translateX(5px);
+}
+
+/* REMOVE DOT BULLET */
+.step::before{
+    display:none;
+}
+
+.step strong{
+    display:block;
+    margin-bottom:5px;
+    font-size:16px;
+}
+
+/* Highlight */
+.highlight{
+    padding:30px;
+    border-radius:20px;
+    background: rgba(255,255,255,0.1);
+    margin-bottom:70px;
+}
+
+/* CTA */
+.cta{
+    text-align:left;
+}
+
+.btn{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    background:white;
+    color:#6a11cb;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* Footer */
+.footer{
+  background:linear-gradient(135deg,#6a5af9,#4b3cc4);
+  color:white;
+  padding:60px 20px;
+  margin-top:80px;
+}
+
+.footer-container{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:60px;
+}
+
+.footer-col h3{
+  margin-bottom:15px;
+}
+
+.footer-col a{
+  display:block;
+  color:white;
+  text-decoration:none;
+  margin-bottom:10px;
+  font-size:14px;
+  opacity:0.9;
+}
+
+.footer-col a:hover{
+  opacity:1;
+  transform:translateX(5px);
+}
+
+@media(max-width:1000px){
+  .footer-container{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- HERO -->
+    <div class="hero">
+        <h1>Integrated Healthcare System</h1>
+        <p>
+            A seamless connection between doctors, patients, and caregivers 
+            designed to ensure better treatment adherence and monitoring.
+        </p>
+    </div>
+
+    <!-- DOCTOR -->
+    <div class="split">
+        <div>
+            <h2>Doctor Panel</h2>
+            <p>Doctors assign medicines and track patient progress.</p>
+        </div>
+
+        <div class="panel">
+            ✔ Assign medicines  
+            <br>✔ Manage patients  
+            <br>✔ Track progress  
+        </div>
+    </div>
+
+    <!-- PATIENT -->
+    <div class="split">
+        <div class="panel">
+            ✔ Receive prescriptions  
+            <br>✔ Get reminders  
+            <br>✔ Update status  
+        </div>
+
+        <div>
+            <h2>Patient Panel</h2>
+            <p>Patients follow reminders and update medicine intake.</p>
+        </div>
+    </div>
+
+    <!-- CARE -->
+    <div class="split">
+        <div>
+            <h2>Care Person</h2>
+            <p>Caregivers monitor patients and receive alerts.</p>
+        </div>
+
+        <div class="panel">
+            ✔ Monitor patients  
+            <br>✔ Receive alerts  
+            <br>✔ Ensure safety  
+        </div>
+    </div>
+
+    <!-- HOW IT WORKS (STEP STYLE, NO BULLET) -->
+    <div class="highlight">
+        <h2 style="margin-bottom:20px;">How the System Works</h2>
+
+        <div class="timeline">
+
+            <div class="step">
+                <strong>Step 1: Prescription Assignment</strong>
+                Doctor assigns medicines with dosage, timing, and duration.
+            </div>
+
+            <div class="step">
+                <strong>Step 2: Patient Interaction</strong>
+                Patient receives reminders and updates medicine status.
+            </div>
+
+            <div class="step">
+                <strong>Step 3: Real-Time Synchronization</strong>
+                All updates are reflected instantly in the system.
+            </div>
+
+            <div class="step">
+                <strong>Step 4: Caregiver Monitoring</strong>
+                Care person monitors activity and receives alerts.
+            </div>
+
+            <div class="step">
+                <strong>Step 5: Continuous Feedback</strong>
+                Doctor reviews reports and improves treatment.
+            </div>
+
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta">
+        <h2>Start Using the System</h2>
+        <p>Experience smarter healthcare management.</p>
+        <button class="btn" onclick="go()">Get Started</button>
+    </div>
+
+</div>
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-col">
+      <h3>Products</h3>
+      <a href="#">Doctor Panel</a>
+      <a href="#">Patient Panel</a>
+      <a href="#">Care Person</a>
+    </div>
+
+    <div class="footer-col">
+      <h3>About</h3>
+      <a href="#">Home</a>
+      <a href="#">Team</a>
+    </div>
+
+    <div class="footer-col">
+      <h3>Support</h3>
+      <a href="#">Help</a>
+      <a href="#">Contact</a>
+    </div>
+
+    <div class="footer-col">
+      <h3>Privacy</h3>
+      <a href="#">Terms</a>
+      <a href="#">Policy</a>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+function go(){
+    window.location.href="auth.html";
+}
+</script>
+
+</body>
+</html>

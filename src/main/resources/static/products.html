@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products - Medicine Reminder</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#6a11cb,#2575fc);
+    color:white;
+}
+
+/* Navbar */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    padding:20px 40px;
+}
+
+.navbar a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+/* Heading */
+.header{
+    text-align:center;
+    margin-top:40px;
+}
+
+.header h1{
+    font-size:40px;
+}
+
+.header p{
+    margin-top:10px;
+    opacity:0.9;
+}
+
+/* Cards */
+.container{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    padding:50px;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:300px;
+    padding:25px;
+    border-radius:20px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    text-align:center;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+/* Icon */
+.icon{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+/* Title */
+.card h2{
+    margin-bottom:10px;
+}
+
+/* Features */
+.features{
+    text-align:left;
+    margin-top:15px;
+    font-size:14px;
+}
+
+.features li{
+    margin-bottom:8px;
+}
+
+/* Button */
+.btn{
+    margin-top:15px;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background:white;
+    color:#6a11cb;
+    cursor:pointer;
+    width:100%;
+    font-weight:bold;
+}
+
+.footer{
+  background:linear-gradient(135deg,#6a5af9,#4b3cc4);
+  color:white;
+  padding:60px 20px;
+  margin-top:80px;
+}
+
+/* Grid Layout */
+.footer-container{
+  max-width:1100px;   /* controls middle width */
+  margin:auto;        /* centers footer */
+
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:60px;
+}
+
+/* Columns */
+.footer-col h3{
+  margin-bottom:15px;
+  font-size:18px;
+}
+
+.footer-col a{
+  display:block;
+  color:white;
+  text-decoration:none;
+  margin-bottom:10px;
+  font-size:14px;
+  opacity:0.9;
+  transition:0.3s;
+}
+
+.footer-col a:hover{
+  opacity:1;
+  transform:translateX(5px);
+}
+
+/* Logo */
+.footer-logo{
+  text-align:right;
+}
+
+.footer-logo h2{
+  font-size:28px;
+}
+
+.footer-logo p{
+  opacity:0.8;
+  font-size:14px;
+}
+
+/* Bottom Section */
+.footer-bottom{
+  margin-top:50px;
+  border-top:1px solid rgba(255,255,255,0.2);
+  padding-top:20px;
+}
+
+.footer-bottom h3{
+  margin-bottom:10px;
+}
+
+.footer-bottom a{
+  display:block;
+  color:white;
+  text-decoration:none;
+  margin-bottom:8px;
+  font-size:14px;
+  opacity:0.9;
+}
+
+/* Responsive */
+@media(max-width:1000px){
+
+  .footer-container{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .footer-logo{
+    text-align:left;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h3>Medicine Reminder</h3>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about us.html">About</a>
+        <a href="auth.html">Login</a>
+    </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+    <h1>Our Products</h1>
+    <p>Smart solutions for healthcare management</p>
+</div>
+
+<!-- CARDS -->
+<div class="container">
+
+    <!-- Doctor -->
+    <div class="card">
+        <div class="icon">👨‍⚕️</div>
+        <h2>Doctor Panel</h2>
+        <p>Manage patients and prescriptions efficiently</p>
+
+        <ul class="features">
+            <li>✔ Add & manage patients</li>
+            <li>✔ Assign medicines</li>
+            <li>✔ Track patient progress</li>
+        </ul>
+
+        <button class="btn" onclick="go('product-doc.html')">Open</button>
+    </div>
+
+    <!-- Patient -->
+    <div class="card">
+        <div class="icon">🤒</div>
+        <h2>Patient Panel</h2>
+        <p>Track medicines and daily reminders</p>
+
+        <ul class="features">
+            <li>✔ Medicine reminders</li>
+            <li>✔ Mark as taken/pending</li>
+            <li>✔ View history</li>
+        </ul>
+
+        <button class="btn" onclick="go('product-pat.html')">Open</button>
+    </div>
+
+    <!-- Care Person -->
+    <div class="card">
+        <div class="icon">🧑‍⚕️</div>
+        <h2>Care Person</h2>
+        <p>Monitor and assist patients remotely</p>
+
+        <ul class="features">
+            <li>✔ Monitor patient status</li>
+            <li>✔ Get alerts</li>
+            <li>✔ Track missed medicines</li>
+        </ul>
+
+        <button class="btn" onclick="go('product-care.html')">Open</button>
+    </div>
+
+</div>
+
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- Column 1 -->
+    <div class="footer-col">
+      <h3>Cowin</h3>
+      <a href="#">Book Vaccination Slot</a>
+      <a href="#">Download Vaccination</a>
+      <a href="#">Change Mobile Number</a>
+      <a href="#">Add Passport Details</a>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="footer-col">
+      <h3>Products</h3>
+      <a href="#">For Doctors</a>
+      <a href="#">For Patients</a>
+      <a href="#">For Healthcare Providers</a>
+    </div>
+
+    <!-- Column 4 -->
+    <div class="footer-col">
+      <h3>About</h3>
+      <a href="#">Home</a>
+      <a href="#">Google API Disclosure</a>
+      <a href="#">Team</a>
+      <a href="#">Eka Stories</a>
+      <a href="#">Careers</a>
+    </div>
+
+    <div class="footer-col">
+
+    <div>
+      <h3>Privacy & Security</h3>
+      <a href="#">Terms and Conditions</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Security</a>
+    </div>
+    
+   
+  </div>
+
+  </div>
+
+</footer>
+
+<script>
+function go(page){
+    window.location.href = page;
+}
+</script>
+
+</body>
+</html>

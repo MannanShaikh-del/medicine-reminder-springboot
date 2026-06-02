@@ -1,0 +1,241 @@
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+/* BODY */
+body{
+  min-height:100vh;
+  background: linear-gradient(135deg,#6a5af9,#4b3cc4);
+}
+
+/* NAVBAR */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 60px;
+  position:absolute;
+  width:100%;
+  top:0;
+  left:0;
+  z-index:10;
+}
+
+.nav-links{
+  display:flex;
+  gap:30px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:white;
+  font-size:15px;
+  font-weight:500;
+  transition:0.3s;
+}
+
+.nav-links a:hover{
+  opacity:0.7;
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+  position:relative;
+  overflow:hidden;
+  padding-top:100px;
+}
+
+/* GLOW */
+.hero::before{
+  content:"";
+  position:absolute;
+  width:600px;
+  height:600px;
+  background:radial-gradient(circle, rgba(255,255,255,0.2), transparent);
+  top:10%;
+  left:20%;
+  filter:blur(120px);
+}
+
+/* TEXT */
+.hero h1{
+  font-size:48px;
+  margin-bottom:10px;
+}
+
+.hero p{
+  opacity:0.9;
+  margin-bottom:40px;
+}
+
+/* ROLES */
+.roles{
+  display:flex;
+  gap:50px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+/* CARD */
+.role{
+  display:block;
+  width:240px;
+  padding:35px 25px;
+  border-radius:25px;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.2);
+  text-align:center;
+  color:white;
+  text-decoration:none;
+  transition:0.4s;
+  position:relative;
+}
+
+/* ICON */
+.role-icon{
+  width:85px;
+  height:85px;
+  margin:auto;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:36px;
+  background:linear-gradient(135deg,#ffffff30,#ffffff10);
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+  margin-bottom:15px;
+  transition:0.4s;
+}
+
+/* TEXT */
+.role span{
+  display:block;
+  font-size:18px;
+  font-weight:600;
+}
+
+.role p{
+  font-size:13px;
+  opacity:0.85;
+  margin-top:6px;
+}
+
+/* HOVER */
+.role:hover{
+  transform:translateY(-15px) scale(1.06);
+  background:white;
+  color:#4b3cc4;
+  box-shadow:0 30px 70px rgba(0,0,0,0.35);
+}
+
+.role:hover .role-icon{
+  background:linear-gradient(135deg,#6a5af9,#4b3cc4);
+  color:white;
+}
+
+.role:hover p{
+  color:#555;
+}
+
+/* LOGIN BOX */
+.container{
+  width:900px;
+  background:white;
+  display:flex;
+  border-radius:15px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.15);
+  overflow:hidden;
+  margin:40px auto;
+}
+
+.form-section{
+  flex:1;
+  padding:40px;
+}
+
+.form-section:nth-child(1){
+  border-right:1px solid #eee;
+}
+
+h2{
+  margin-bottom:25px;
+  color:#2c3e50;
+}
+
+.input-group{
+  margin-bottom:18px;
+}
+
+.input-group label{
+  display:block;
+  margin-bottom:6px;
+  font-size:14px;
+  color:#555;
+}
+
+.input-group input{
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  outline:none;
+  transition:0.3s;
+}
+
+.input-group input:focus{
+  border-color:#6a5af9;
+}
+
+.btn{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:16px;
+  color:white;
+}
+
+.login-btn{
+  background:#6a5af9;
+}
+
+.login-btn:hover{
+  background:#4b3cc4;
+}
+
+.register-btn{
+  background:#27ae60;
+}
+
+.register-btn:hover{
+  background:#1e8449;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .roles{
+    gap:25px;
+  }
+
+  .container{
+    flex-direction:column;
+    width:95%;
+  }
+
+  .navbar{
+    padding:15px 20px;
+  }
+}

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Care Person Dashboard</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+}
+
+/* Header */
+.header{
+    background:#2f3e4e;
+    color:white;
+    padding:18px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logout-btn{
+    background:#e74c3c;
+    border:none;
+    padding:8px 15px;
+    border-radius:5px;
+    color:white;
+    cursor:pointer;
+}
+
+/* Container */
+.container{
+    padding:30px;
+}
+
+/* Card */
+.card{
+    background:white;
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.06);
+}
+
+/* Stats */
+.stats{
+    display:flex;
+    gap:20px;
+}
+
+.stat-box{
+    flex:1;
+    text-align:center;
+}
+
+.stat-box h3{
+    color:#3498db;
+    font-size:26px;
+}
+
+/* Progress Bar */
+.progress{
+    background:#eee;
+    border-radius:10px;
+    overflow:hidden;
+    height:10px;
+    margin-top:10px;
+}
+
+.progress-bar{
+    height:100%;
+    background:#27ae60;
+}
+
+/* Search + Filter */
+.controls{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:15px;
+}
+
+.controls input{
+    padding:8px;
+    border-radius:5px;
+    border:1px solid #ccc;
+    width:250px;
+}
+
+.controls select{
+    padding:8px;
+    border-radius:5px;
+}
+
+/* Table */
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th, td{
+    padding:12px;
+    text-align:left;
+}
+
+th{
+    background:#3498db;
+    color:white;
+}
+
+tr:nth-child(even){
+    background:#f2f6fa;
+}
+
+/* Status */
+.status{
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:12px;
+    color:white;
+}
+
+.taken{ background:#27ae60; }
+.pending{ background:#f39c12; }
+.missed{ background:#e74c3c; }
+
+/* Alert */
+.alert{
+    background:#fdecea;
+    color:#c0392b;
+    padding:10px;
+    border-radius:8px;
+    margin-bottom:10px;
+    font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>Care Person Dashboard</h2>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+</div>
+
+<div class="container">
+
+    <!-- Welcome -->
+    <div class="card">
+        <h2>Welcome, Care Person</h2>
+        <p>Track and monitor patient medicine activity</p>
+    </div>
+
+    <!-- Alerts -->
+    <div id="alerts"></div>
+
+    <!-- Stats -->
+    <div class="stats">
+        <div class="card stat-box">
+            <p>Total Medicines</p>
+            <h3 id="totalMeds">0</h3>
+        </div>
+        <div class="card stat-box">
+            <p>Pending</p>
+            <h3 id="pendingMeds">0</h3>
+        </div>
+        <div class="card stat-box">
+            <p>Missed</p>
+            <h3 id="missedMeds">0</h3>
+        </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="card">
+        <h3>Medication Completion</h3>
+        <div class="progress">
+            <div id="progressBar" class="progress-bar"></div>
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+        <input type="text" id="searchInput" placeholder="Search patient..." onkeyup="filterData()">
+        <select id="statusFilter" onchange="filterData()">
+            <option value="all">All</option>
+            <option value="Pending">Pending</option>
+            <option value="Taken">Taken</option>
+            <option value="Missed">Missed</option>
+        </select>
+    </div>
+
+    <!-- Table -->
+    <div class="card">
+        <h3>Patient Medicine Status</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Medicine</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="medBody"></tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+
+let medicines = [
+    {patient:"Rahul", name:"Paracetamol", time:"Morning", status:"Pending"},
+    {patient:"Rahul", name:"Calcium", time:"Night", status:"Taken"},
+    {patient:"Amit", name:"Vitamin D", time:"Morning", status:"Missed"}
+];
+
+function displayMeds(data){
+    let body = document.getElementById("medBody");
+    let alerts = document.getElementById("alerts");
+
+    body.innerHTML = "";
+    alerts.innerHTML = "";
+
+    let pending = 0, missed = 0, taken = 0;
+
+    data.forEach(m => {
+
+        if(m.status === "Pending") pending++;
+        if(m.status === "Taken") taken++;
+        if(m.status === "Missed"){
+            missed++;
+            alerts.innerHTML += `
+            <div class="alert">
+                ⚠️ ${m.patient} missed ${m.name} (${m.time})
+            </div>`;
+        }
+
+        body.innerHTML += `
+        <tr>
+            <td>${m.patient}</td>
+            <td>${m.name}</td>
+            <td>${m.time}</td>
+            <td><span class="status ${m.status.toLowerCase()}">${m.status}</span></td>
+        </tr>`;
+    });
+
+    document.getElementById("totalMeds").innerText = medicines.length;
+    document.getElementById("pendingMeds").innerText = pending;
+    document.getElementById("missedMeds").innerText = missed;
+
+    let progress = (taken / medicines.length) * 100;
+    document.getElementById("progressBar").style.width = progress + "%";
+}
+
+displayMeds(medicines);
+
+// Filter + Search
+function filterData(){
+    let search = document.getElementById("searchInput").value.toLowerCase();
+    let filter = document.getElementById("statusFilter").value;
+
+    let filtered = medicines.filter(m => {
+        let matchSearch = m.patient.toLowerCase().includes(search);
+        let matchStatus = filter === "all" || m.status === filter;
+        return matchSearch && matchStatus;
+    });
+
+    displayMeds(filtered);
+}
+
+function logout(){
+    localStorage.clear();
+    alert("Logged Out");
+    window.location.href = "index.php";
+}
+
+</script>
+
+</body>
+</html>

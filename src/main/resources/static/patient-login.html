@@ -1,0 +1,442 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patient Portal</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+/* Background Gradient */
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#6a11cb,#2575fc);
+    padding:20px;
+}
+
+/* Main Card */
+.container{
+    display:flex;
+    width:900px;
+    background:#f8f9fb;
+    border-radius:20px;
+    padding:30px;
+    gap:40px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.2);
+}
+
+/* Sections */
+.section{
+    flex:1;
+}
+
+h2{
+    margin-bottom:20px;
+    color:#333;
+}
+
+/* Inputs */
+.input-group{
+    margin-bottom:15px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:5px;
+    font-size:14px;
+    color:#555;
+}
+
+.input-group input{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    outline:none;
+    transition:0.3s;
+}
+
+.input-group input:focus{
+    border-color:#6a11cb;
+}
+
+/* Options */
+.options{
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+    margin-bottom:15px;
+}
+
+.options a{
+    color:#6a11cb;
+    text-decoration:none;
+}
+
+/* Buttons */
+.btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    color:white;
+    cursor:pointer;
+    font-size:15px;
+    transition:0.3s;
+}
+
+.btn:hover{
+    opacity:0.9;
+    transform:translateY(-1px);
+}
+
+.login-btn{
+    background: linear-gradient(90deg,#6a11cb,#8e2de2);
+}
+
+.register-btn{
+    background:#28a745;
+}
+
+.msg{
+    margin-top:10px;
+    font-size:14px;
+    text-align:center;
+}
+
+/* Dashboard Styles */
+.dashboard-container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:100%;
+}
+
+.dashboard-card{
+    background:#f8f9fb;
+    border-radius:20px;
+    padding:40px;
+    width:100%;
+    max-width:500px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+.dashboard-card h2{
+    color:#6a11cb;
+    margin-bottom:10px;
+}
+
+.dashboard-card .subtitle{
+    color:#777;
+    font-size:14px;
+    margin-bottom:25px;
+}
+
+.info-box{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    margin:20px 0;
+    text-align:left;
+    border:1px solid #e0e0e0;
+}
+
+.info-box p{
+    margin:10px 0;
+    font-size:14px;
+    color:#555;
+}
+
+.info-box strong{
+    color:#333;
+}
+
+.logout-btn{
+    background:#dc3545;
+    margin-top:10px;
+}
+
+.logout-btn:hover{
+    background:#c82333;
+}
+
+/* Popup */
+.popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+.popup-content{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    animation:popup 0.3s ease;
+    min-width:300px;
+}
+
+.popup-content h2{
+    margin-bottom:10px;
+}
+
+.popup-content p{
+    margin:10px 0;
+    color:#555;
+}
+
+.popup-content button{
+    margin-top:15px;
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#6a11cb;
+    color:white;
+    font-size:14px;
+}
+
+.success-popup .popup-content h2{
+    color:#28a745;
+}
+
+.success-popup .popup-content button{
+    background:#28a745;
+}
+
+.error-popup .popup-content h2{
+    color:#dc3545;
+}
+
+.error-popup .popup-content button{
+    background:#dc3545;
+}
+.dashboard-btn {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background-color: #2ecc71;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+@keyframes popup{
+    from{transform:scale(0.7); opacity:0;}
+    to{transform:scale(1); opacity:1;}
+}
+
+@media (max-width:768px){
+    .container{
+        flex-direction:column;
+        width:100%;
+        gap:30px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <!-- LOGIN -->
+    <div class="section">
+        <h2>Patient Login</h2>
+
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="loginEmail" placeholder="email@gmail.com">
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="******">
+        </div>
+
+        <div class="options">
+            <label><input type="checkbox" id="rememberMe"> Remember Me</label>
+            <a href="#">Forgot Password?</a>
+        </div>
+
+        <button class="btn login-btn" onclick="login()">Login</button>
+
+        <p id="loginMsg" class="msg"></p>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="section">
+        <h2>New User Register</h2>
+
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" id="name" placeholder="Your Name">
+        </div>
+
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="email@gmail.com">
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="******">
+        </div>
+
+        <div class="input-group">
+            <label>Confirm Password</label>
+            <input type="password" id="confirmPassword">
+        </div>
+
+        <button class="btn register-btn" onclick="register()">Register</button>
+
+        <p id="registerMsg" class="msg"></p>
+    </div>
+
+</div>
+
+
+<script>
+function viewDashboard() {
+    window.location.href = "patient-dashboard.html"; // change if needed
+}
+</script>
+
+<!-- Popup -->
+<div id="popup" class="popup">
+    <div class="popup-content">
+        <h2 id="popupTitle"></h2>
+        <p id="popupMessage"></p>
+        <button onclick="closePopup()">OK</button>
+    </div>
+</div>
+
+<script>
+    // REGISTER
+    async function register() {
+
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+        let password = document.getElementById("password").value;
+        let confirm = document.getElementById("confirmPassword").value;
+
+        if (password !== confirm) {
+            document.getElementById("registerMsg").innerText =
+                "Passwords do not match";
+            return;
+        }
+
+        try {
+
+            const response = await fetch(
+                "http://localhost:8080/api/users/register",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        password: password,
+                        role: "PATIENT"
+                    })
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Registration Failed");
+            }
+
+            alert("Registration Successful");
+
+            document.getElementById("name").value = "";
+            document.getElementById("email").value = "";
+            document.getElementById("password").value = "";
+            document.getElementById("confirmPassword").value = "";
+
+        } catch (error) {
+            alert("Registration Failed");
+            console.error(error);
+        }
+    }
+
+
+    // LOGIN
+    async function login() {
+
+        let email = document.getElementById("loginEmail").value;
+        let password = document.getElementById("loginPassword").value;
+        let rememberMe = document.getElementById("rememberMe").checked;
+
+        try {
+
+            const response = await fetch(
+                "http://localhost:8080/api/users/login",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Login Failed");
+            }
+
+            const data = await response.json();
+
+            if (rememberMe) {
+                localStorage.setItem(
+                    "rememberedPatientEmail",
+                    email
+                );
+            }
+
+            localStorage.setItem(
+                "patientName",
+                data.name
+            );
+
+            window.location.href =
+                "patient-dashboard.html";
+
+        } catch (error) {
+            alert("Invalid Email or Password");
+            console.error(error);
+        }
+    }
+
+
+    // REMEMBER EMAIL
+    if (localStorage.getItem("rememberedPatientEmail")) {
+
+        document.getElementById("loginEmail").value =
+            localStorage.getItem("rememberedPatientEmail");
+
+        document.getElementById("rememberMe").checked = true;
+    }
+</script>
+
+</body>
+</html>

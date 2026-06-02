@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Medicine Reminder</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins', sans-serif;}
+
+body{
+  height:100vh;
+  background: linear-gradient(135deg,#6a11cb,#2575fc);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#fff;
+}
+
+.container{
+  text-align:center;
+}
+
+h1{margin-bottom:10px;}
+.subtitle{margin-bottom:40px;opacity:0.8;}
+
+.cards{
+  display:flex;
+  gap:25px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.card{
+  width:200px;
+  height:220px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(15px);
+  border-radius:20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.card i{
+  font-size:45px;
+}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.05);
+  background: rgba(255,255,255,0.2);
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(30px);} 
+  to{opacity:1; transform:translateY(0);} 
+}
+
+.container{animation: fadeIn 1.2s ease;}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1><i class="fa-solid fa-heart-pulse"></i> Login</h1>
+  <p class="subtitle">Select your role to continue</p>
+
+  <div class="cards">
+
+    <div class="card" onclick="goTo('doctor-login.html')">
+      <i class="fa-solid fa-user-doctor"></i>
+      <h3>Doctor</h3>
+    </div>
+
+    <div class="card" onclick="goTo('patient-login.html')">
+      <i class="fa-solid fa-user"></i>
+      <h3>Patient</h3>
+    </div>
+
+    <div class="card" onclick="goTo('care-person-login.html')">
+      <i class="fa-solid fa-user-nurse"></i>
+      <h3>Care Person</h3>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function goTo(page){
+  window.location.href = page;
+}
+</script>
+
+</body>
+</html>

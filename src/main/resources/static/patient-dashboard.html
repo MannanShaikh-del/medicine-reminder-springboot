@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patient Dashboard</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+}
+
+/* Header */
+.header{
+    background:#2f3e4e;
+    color:white;
+    padding:18px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logout-btn{
+    background:#e74c3c;
+    border:none;
+    padding:8px 15px;
+    border-radius:5px;
+    color:white;
+    cursor:pointer;
+}
+
+/* Container */
+.container{
+    padding:30px;
+}
+
+/* Card */
+.card{
+    background:white;
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.06);
+}
+
+/* Stats */
+.stats{
+    display:flex;
+    gap:20px;
+}
+
+.stat-box{
+    flex:1;
+    text-align:center;
+}
+
+.stat-box h3{
+    color:#3498db;
+    font-size:26px;
+}
+
+/* Button */
+.add-btn{
+    background:#27ae60;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+/* Table */
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th, td{
+    padding:12px;
+    text-align:left;
+}
+
+th{
+    background:#3498db;
+    color:white;
+}
+
+tr:nth-child(even){
+    background:#f2f6fa;
+}
+
+/* Status */
+.status{
+    padding:5px 10px;
+    border-radius:12px;
+    font-size:12px;
+    color:white;
+}
+
+.taken{ background:#27ae60; }
+.pending{ background:#f39c12; }
+
+/* Action buttons */
+.action-btn{
+    padding:6px 10px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:12px;
+    margin-right:5px;
+}
+
+.update-btn{
+    background:#3498db;
+    color:white;
+}
+
+.delete-btn{
+    background:#e74c3c;
+    color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>Patient Dashboard</h2>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+</div>
+
+<div class="container">
+
+    <!-- Welcome -->
+    <div class="card">
+        <h2 id="patientName">Welcome, Patient</h2>
+        <p>Manage your medicines and daily reminders</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+        <div class="card stat-box">
+            <p>Total Medicines</p>
+            <h3 id="totalMeds">0</h3>
+        </div>
+        <div class="card stat-box">
+            <p>Pending Medicines</p>
+            <h3 id="todayReminders">0</h3>
+        </div>
+    </div>
+
+    <!-- Add Button -->
+    <div class="card">
+        <button class="add-btn" onclick="addMedicine()">+ Add Medicine</button>
+    </div>
+
+    <!-- Table -->
+    <div class="card">
+        <h3>Medicine List</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Medicine</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="medBody"></tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+
+let patientName = localStorage.getItem("patientName") || "User";
+
+document.getElementById("patientName").innerText =
+    "Welcome, " + patientName;
+
+// Data
+let medicines = [
+    {name:"Paracetamol", time:"Morning", status:"Pending"},
+    {name:"Calcium", time:"Night", status:"Taken"}
+];
+
+function displayMeds(){
+    let body = document.getElementById("medBody");
+    body.innerHTML = "";
+
+    medicines.forEach((m, index)=>{
+        body.innerHTML += `
+        <tr>
+            <td>${m.name}</td>
+            <td>${m.time}</td>
+            <td>
+                <span class="status ${m.status.toLowerCase()}">${m.status}</span>
+            </td>
+            <td>
+                <button class="action-btn update-btn" onclick="toggleStatus(${index})">
+                    ${m.status === "Pending" ? "Mark as Taken" : "Mark as Pending"}
+                </button>
+                <button class="action-btn delete-btn" onclick="deleteMedicine(${index})">
+                    Delete
+                </button>
+            </td>
+        </tr>`;
+    });
+
+    document.getElementById("totalMeds").innerText = medicines.length;
+
+    let pendingCount = medicines.filter(m => m.status === "Pending").length;
+    document.getElementById("todayReminders").innerText = pendingCount;
+}
+
+displayMeds();
+
+// Add medicine
+function addMedicine(){
+    let name = prompt("Medicine Name:");
+    let time = prompt("Time:");
+
+    if(name && time){
+        medicines.push({name,time,status:"Pending"});
+        displayMeds();
+    }
+}
+
+// Toggle status
+function toggleStatus(index){
+    medicines[index].status =
+        medicines[index].status === "Pending" ? "Taken" : "Pending";
+    displayMeds();
+}
+
+// Delete medicine
+function deleteMedicine(index){
+    if(confirm("Delete this medicine?")){
+        medicines.splice(index,1);
+        displayMeds();
+    }
+}
+
+// Logout
+function logout(){
+    localStorage.clear();
+    alert("Logged Out");
+    window.location.href = "index.php";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,426 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background: linear-gradient(135deg,#6a11cb,#2575fc);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:20px;
+        }
+
+        .container{
+            display:flex;
+            width:90%;
+            max-width:1000px;
+            background:#fff;
+            border-radius:20px;
+            overflow:hidden;
+            box-shadow:0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .form-section{
+            flex:1;
+            padding:30px;
+        }
+
+        h2{
+            margin-bottom:20px;
+            color:#333;
+        }
+
+        .input-group{
+            margin-bottom:15px;
+        }
+
+        .input-group label{
+            display:block;
+            margin-bottom:5px;
+            color:#555;
+            font-size:14px;
+            font-weight:500;
+        }
+
+        .input-group input{
+            width:100%;
+            padding:12px;
+            border-radius:8px;
+            border:1px solid #ddd;
+            font-size:14px;
+            transition:border-color 0.3s;
+        }
+
+        .input-group input:focus{
+            outline:none;
+            border-color:#6a11cb;
+        }
+
+        .options{
+            display:flex;
+            justify-content:space-between;
+            margin-bottom:15px;
+            font-size:14px;
+        }
+
+        .options a{
+            color:#6a11cb;
+            text-decoration:none;
+        }
+
+        .options a:hover{
+            text-decoration:underline;
+        }
+
+        .btn{
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:10px;
+            color:#fff;
+            cursor:pointer;
+            font-weight:600;
+            transition:transform 0.2s, opacity 0.2s;
+        }
+
+        .btn:hover{
+            transform:translateY(-2px);
+            opacity:0.9;
+        }
+
+        .login-btn{ background:#6a11cb; }
+        .register-btn{ background:#28a745; }
+
+        /* Dashboard Styles */
+        .dashboard-container{
+            background:#fff;
+            border-radius:20px;
+            padding:40px;
+            width:90%;
+            max-width:600px;
+            text-align:center;
+            box-shadow:0 20px 40px rgba(0,0,0,0.2);
+            animation:fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn{
+            from{opacity:0; transform:translateY(-20px);}
+            to{opacity:1; transform:translateY(0);}
+        }
+
+        .dashboard-container h1{
+            color:#6a11cb;
+            margin-bottom:20px;
+        }
+
+        .welcome-card{
+            background:linear-gradient(135deg,#6a11cb,#2575fc);
+            color:white;
+            padding:30px;
+            border-radius:15px;
+            margin:20px 0;
+        }
+
+        .welcome-card h2{
+            color:white;
+            margin-bottom:10px;
+        }
+
+        .info-box{
+            background:#f0f0f0;
+            padding:15px;
+            border-radius:10px;
+            margin:15px 0;
+            text-align:left;
+        }
+
+        .info-box p{
+            margin:8px 0;
+            color:#333;
+        }
+
+        .logout-btn{
+            background:#dc3545;
+            color:white;
+            border:none;
+            padding:12px 30px;
+            border-radius:10px;
+            cursor:pointer;
+            font-size:16px;
+            margin-top:20px;
+            transition:transform 0.2s;
+            font-weight:600;
+        }
+
+        .logout-btn:hover{
+            transform:scale(1.05);
+        }
+.dashboard-btn {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background-color: #2ecc71;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+        /* POPUP */
+        .popup{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.5);
+            display:none;
+            justify-content:center;
+            align-items:center;
+            z-index:1000;
+        }
+
+        .popup-content{
+            background:#fff;
+            padding:30px;
+            border-radius:15px;
+            text-align:center;
+            animation:popup 0.3s ease;
+            min-width:300px;
+        }
+
+        .popup-content h2{
+            margin-bottom:10px;
+        }
+
+        .popup-content p{
+            margin:10px 0;
+            color:#555;
+        }
+
+        .popup-content button{
+            margin-top:15px;
+            padding:10px 20px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            font-weight:600;
+        }
+
+        .success-popup .popup-content h2{
+            color:#28a745;
+        }
+
+        .success-popup .popup-content button{
+            background:#28a745;
+            color:white;
+        }
+
+        .error-popup .popup-content h2{
+            color:#dc3545;
+        }
+
+        .error-popup .popup-content button{
+            background:#dc3545;
+            color:white;
+        }
+
+        @keyframes popup{
+            from{transform:scale(0.7); opacity:0;}
+            to{transform:scale(1); opacity:1;}
+        }
+
+        .loading{
+            opacity:0.7;
+            pointer-events:none;
+        }
+
+        @media (max-width:768px){
+            .container{
+                flex-direction:column;
+            }
+            .dashboard-container{
+                padding:25px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- LOGIN -->
+    <div class="form-section">
+        <h2>Doctor Login</h2>
+        <form id="loginForm">
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="loginEmail" placeholder="doctor@example.com" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="********" required>
+            </div>
+            <div class="options">
+                <label><input type="checkbox" id="rememberMe"> Remember Me</label>
+                <a href="#">Forgot Password?</a>
+            </div>
+            <button type="submit" class="btn login-btn">Login</button>
+        </form>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="form-section">
+        <h2>New User Register</h2>
+        <form id="registerForm">
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="regName" placeholder="Dr. Rajesh Kumar" required>
+            </div>
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="regEmail" placeholder="doctor@example.com" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="regPassword" placeholder="minimum 6 characters" required>
+            </div>
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <input type="password" id="regConfirmPassword" required>
+            </div>
+            <button type="submit" class="btn register-btn">Register</button>
+        </form>
+    </div>
+</div>
+
+<script>
+
+    // LOGIN
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+        const rememberMe = document.getElementById('rememberMe').checked;
+
+        try {
+
+            const response = await fetch(
+                "http://localhost:8080/api/users/login",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Login Failed");
+            }
+
+            const data = await response.json();
+
+            if (rememberMe) {
+                localStorage.setItem("rememberedEmail", email);
+            } else {
+                localStorage.removeItem("rememberedEmail");
+            }
+
+            localStorage.setItem("doctorName", data.name);
+
+            alert("Login Successful");
+
+            window.location.href = "doctor-dashboard.html";
+
+        } catch (error) {
+            alert("Invalid Email or Password");
+            console.error(error);
+        }
+    });
+
+
+    // REGISTER
+    document.getElementById('registerForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById('regName').value;
+        const email = document.getElementById('regEmail').value;
+        const password = document.getElementById('regPassword').value;
+        const confirmPassword = document.getElementById('regConfirmPassword').value;
+
+        if (password !== confirmPassword) {
+            alert("Passwords do not match");
+            return;
+        }
+
+        if (password.length < 6) {
+            alert("Password must be at least 6 characters");
+            return;
+        }
+
+        try {
+
+            const response = await fetch(
+                "http://localhost:8080/api/users/register",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        password: password,
+                        role: "DOCTOR"
+                    })
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Registration Failed");
+            }
+
+            await response.json();
+
+            alert("Registration Successful");
+
+            document.getElementById('regName').value = "";
+            document.getElementById('regEmail').value = "";
+            document.getElementById('regPassword').value = "";
+            document.getElementById('regConfirmPassword').value = "";
+
+        } catch (error) {
+            alert("Registration Failed");
+            console.error(error);
+        }
+    });
+
+
+    // REMEMBER EMAIL
+    if (localStorage.getItem("rememberedEmail")) {
+        document.getElementById("loginEmail").value =
+            localStorage.getItem("rememberedEmail");
+
+        document.getElementById("rememberMe").checked = true;
+    }
+
+</script>
+</body>
+</html>
